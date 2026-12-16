@@ -41,16 +41,6 @@
 
 ### Public Home Page (Desktop 1440px)
 ![Licentra Home Page](./docs/screenshots/home-desktop.png)
-
-### Citizen Application Wizard — Supporting Documents &amp; Auto-Attachment
-![Supporting Documents Step](./docs/screenshots/apply-documents.png)
-
-### Citizen Payments &amp; Official Receipts
-![Citizen Payments](./docs/screenshots/citizen-payments.png)
-
-### Admin Operations — Live Payment Ledger &amp; Analytics
-![Admin Payments Operations](./docs/screenshots/admin-payments.png)
-
 ---
 
 ## Core Features
