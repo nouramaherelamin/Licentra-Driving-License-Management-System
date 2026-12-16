@@ -1,0 +1,569 @@
+/* ==========================================================================
+   Licentra Global Motion, Transition & Home V2 Visual System
+   GPU-accelerated, lightweight, purposeful, and reduced-motion aware.
+   ========================================================================== */
+
+:root {
+  --licentra-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --licentra-ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --licentra-dur-fast: 160ms;
+  --licentra-dur-base: 260ms;
+  --licentra-dur-slow: 380ms;
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+@keyframes licentraFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes licentraFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes licentraScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes licentraDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes licentraDrawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes licentraToastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes licentraShimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+@keyframes licentraAmbientFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, -10px, 0) scale(1.04);
+  }
+}
+
+@keyframes licentraPulseDot {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+  }
+  60% {
+    box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+  }
+}
+
+/* ==========================================================================
+   Route, Step, Tab & Scroll Reveal Animations
+   ========================================================================== */
+
+.licentra-page-enter {
+  animation: licentraFadeSlideUp var(--licentra-dur-slow) var(--licentra-ease-out) both;
+}
+
+.licentra-step-enter {
+  animation: licentraFadeSlideUp var(--licentra-dur-base) var(--licentra-ease-out) both;
+}
+
+.licentra-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s var(--licentra-ease-out),
+              transform 0.45s var(--licentra-ease-out);
+  will-change: opacity, transform;
+}
+
+.licentra-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Modals, Backdrops, Drawers, Dropdowns & Toasts */
+.modal.fade.show {
+  animation: licentraFadeIn 0.2s ease-out both;
+}
+
+.licentra-modal-animate {
+  animation: licentraScaleIn 0.24s var(--licentra-ease-out) both;
+}
+
+.licentra-drawer-animate {
+  animation: licentraDrawerSlideIn 0.28s var(--licentra-ease-out) both;
+}
+
+.licentra-toast-animate {
+  animation: licentraToastSlideIn 0.28s var(--licentra-ease-out) both;
+}
+
+.dropdown-menu.show {
+  animation: licentraDropdownIn 0.18s var(--licentra-ease-out) both;
+  transform-origin: top center;
+}
+
+.alert {
+  animation: licentraFadeSlideUp 0.24s var(--licentra-ease-out) both;
+}
+
+/* Live status indicator pulse */
+.licentra-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #22c55e;
+  animation: licentraPulseDot 2.2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Redesigned Home Page (Hero V2, Service Gateway, Estimator, Process)
+   ========================================================================== */
+
+.home-hero,
+.page-hero,
+.dashboard-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.home-hero::after,
+.dashboard-banner::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -10%;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(231, 47, 61, 0.22) 0%, rgba(231, 47, 61, 0) 70%);
+  pointer-events: none;
+  z-index: 1;
+  animation: licentraAmbientFloat 12s ease-in-out infinite;
+}
+
+.home-hero-v2 {
+  padding-top: 4.5rem;
+  padding-bottom: 4rem;
+}
+
+.home-hero-panel {
+  background: rgba(10, 25, 47, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 48px rgba(4, 12, 26, 0.42);
+}
+
+.home-hero-service-row {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform var(--licentra-dur-fast) var(--licentra-ease-out),
+              background-color var(--licentra-dur-fast) ease,
+              border-color var(--licentra-dur-fast) ease;
+}
+
+.home-hero-service-row:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(231, 47, 61, 0.55);
+  transform: translateX(4px);
+}
+
+.home-hero-service-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(231, 47, 61, 0.2);
+  color: #ff6b77;
+  flex-shrink: 0;
+}
+
+.home-quick-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  text-decoration: none;
+  transition: background-color var(--licentra-dur-fast) ease,
+              transform var(--licentra-dur-fast) var(--licentra-ease-out),
+              border-color var(--licentra-dur-fast) ease;
+}
+
+.home-quick-pill:hover {
+  color: #fff;
+  background: rgba(231, 47, 61, 0.85);
+  border-color: rgba(231, 47, 61, 0.9);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Global Interactive Elevation, Navigation, Forms, Tables & Accordions
+   ========================================================================== */
+
+.service-card,
+.license-class-card,
+.test-type-card,
+.news-card,
+.metric-card,
+.step-card,
+.value-card,
+.team-card,
+.contact-channel-card,
+.dashboard-kpi-card,
+.licentra-interactive-tile {
+  transition: transform var(--licentra-dur-base) var(--licentra-ease-out),
+              box-shadow var(--licentra-dur-base) var(--licentra-ease-out),
+              border-color var(--licentra-dur-fast) ease,
+              background-color var(--licentra-dur-fast) ease;
+}
+
+.service-card:hover,
+.license-class-card:hover,
+.test-type-card:hover,
+.news-card:hover,
+.metric-card:hover,
+.step-card:hover,
+.value-card:hover,
+.team-card:hover,
+.dashboard-kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover, 0 14px 32px rgba(10, 25, 47, 0.12));
+}
+
+.licentra-interactive-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(10, 25, 47, 0.08);
+}
+
+/* Subtle image zoom inside news & test cards */
+.news-card-img-wrap,
+.test-type-card .position-relative {
+  overflow: hidden;
+}
+
+.news-card-img-wrap img,
+.test-type-card img {
+  transition: transform 0.45s var(--licentra-ease-out);
+}
+
+.news-card:hover .news-card-img-wrap img,
+.test-type-card:hover img {
+  transform: scale(1.04);
+}
+
+/* Navigation, Tabs & Sidebar smooth transitions */
+.navbar .nav-link,
+.citizen-subnav-link,
+.sidebar-menu-link,
+.admin-tab-btn,
+.operations-tab-btn,
+.footer-links a {
+  transition: color var(--licentra-dur-fast) ease,
+              background-color var(--licentra-dur-fast) ease,
+              border-color var(--licentra-dur-fast) ease,
+              transform var(--licentra-dur-fast) var(--licentra-ease-out);
+}
+
+.sidebar-menu-link:hover,
+.footer-links a:hover {
+  transform: translateX(3px);
+}
+
+/* Tactile button press micro-interaction */
+.btn {
+  transition: transform var(--licentra-dur-fast) var(--licentra-ease-snappy),
+              box-shadow 0.2s ease,
+              background-color 0.2s ease,
+              border-color 0.2s ease,
+              color 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-licentra-primary:disabled,
+.btn-licentra-primary.disabled {
+  background-color: var(--licentra-red, #e72f3d) !important;
+  border-color: var(--licentra-red, #e72f3d) !important;
+  color: #fff !important;
+  opacity: 0.52 !important;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.cta-banner-section .btn-light {
+  background-color: #ffffff !important;
+  color: var(--licentra-red-dark, #a5101c) !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(10, 25, 47, 0.22);
+}
+
+/* Form controls & select smooth focus */
+.form-control,
+.form-select {
+  transition: border-color var(--licentra-dur-fast) ease,
+              box-shadow var(--licentra-dur-fast) ease,
+              background-color var(--licentra-dur-fast) ease;
+}
+
+/* Table row hover smoothness */
+.table-hover tbody tr,
+.licentra-data-table tbody tr {
+  transition: background-color var(--licentra-dur-fast) ease;
+}
+
+/* Accordion smooth transitions */
+.accordion-button {
+  transition: background-color var(--licentra-dur-fast) ease, color var(--licentra-dur-fast) ease;
+}
+
+.accordion-button::after {
+  transition: transform 0.24s var(--licentra-ease-out);
+}
+
+/* Accessible focus-visible ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--licentra-red, #e72f3d);
+  outline-offset: 2px;
+}
+
+/* Skeleton loading primitives */
+.licentra-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.14) 25%,
+    rgba(148, 163, 184, 0.26) 50%,
+    rgba(148, 163, 184, 0.14) 75%
+  );
+  background-size: 800px 100%;
+  animation: licentraShimmer 1.45s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* Application progress timeline */
+.licentra-timeline {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  gap: 0.5rem;
+}
+
+.licentra-timeline::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: var(--border-light, #e2e8f0);
+  z-index: 0;
+}
+
+.licentra-timeline-step {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  flex: 1;
+}
+
+.licentra-timeline-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--bg-surface, #fff);
+  border: 2px solid var(--border-medium, #cbd5e1);
+  color: var(--text-muted, #64748b);
+  transition: all 0.25s ease;
+}
+
+.licentra-timeline-step.done .licentra-timeline-dot {
+  background: var(--status-success, #16a34a);
+  border-color: var(--status-success, #16a34a);
+  color: #fff;
+}
+
+.licentra-timeline-step.current .licentra-timeline-dot {
+  background: var(--licentra-red, #e72f3d);
+  border-color: var(--licentra-red, #e72f3d);
+  color: #fff;
+  box-shadow: 0 0 0 5px rgba(231, 47, 61, 0.18);
+}
+
+.licentra-timeline-step.rejected .licentra-timeline-dot {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #fff;
+}
+
+/* Global Copyright & Personal Brand Attribution */
+.licentra-author-link {
+  color: var(--licentra-red, #e72f3d) !important;
+  transition: opacity 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+.licentra-author-link:hover {
+  opacity: 0.88;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+.licentra-copyright-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  color: inherit;
+  border: 1px solid currentColor;
+  opacity: 0.78;
+  transition: opacity 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.licentra-copyright-social:hover {
+  opacity: 1;
+  color: var(--licentra-red, #e72f3d) !important;
+  border-color: var(--licentra-red, #e72f3d);
+  transform: translateY(-1px);
+}
+
+/* Skip-to-content accessibility link */
+.licentra-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 2000;
+  background: var(--licentra-navy, #0a192f);
+  color: #ffffff !important;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0 0 10px 0;
+}
+
+.licentra-skip-link:focus {
+  left: 0;
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility Override
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .licentra-page-enter,
+  .licentra-step-enter,
+  .licentra-modal-animate,
+  .licentra-drawer-animate,
+  .licentra-toast-animate,
+  .licentra-skeleton,
+  .licentra-live-dot,
+  .dropdown-menu.show,
+  .modal.fade.show,
+  .alert,
+  .home-hero::after,
+  .dashboard-banner::after {
+    animation: none !important;
+  }
+
+  .licentra-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .service-card,
+  .license-class-card,
+  .test-type-card,
+  .news-card,
+  .metric-card,
+  .step-card,
+  .value-card,
+  .team-card,
+  .dashboard-kpi-card,
+  .licentra-interactive-tile,
+  .home-hero-service-row,
+  .home-quick-pill,
+  .news-card-img-wrap img,
+  .test-type-card img,
+  .btn,
+  .sidebar-menu-link,
+  .footer-links a {
+    transition: none !important;
+    transform: none !important;
+  }
+}

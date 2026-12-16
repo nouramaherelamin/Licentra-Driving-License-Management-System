@@ -1,0 +1,540 @@
+/* ==========================================================================
+   Licentra Home Page — Authoritative Reference Layout Styles
+   ========================================================================== */
+
+/* C. Split Hero Section with Deep Navy Left + Building Photo Right + Curved Wave */
+.ref-hero {
+  position: relative;
+  background-color: #0a192f;
+  color: #ffffff;
+  overflow: hidden;
+  padding-top: 3.5rem;
+  padding-bottom: 5.5rem;
+}
+
+.ref-hero-bg-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 58%;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.ref-hero-bg-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #0a192f 0%,
+    rgba(10, 25, 47, 0.92) 16%,
+    rgba(10, 25, 47, 0.45) 45%,
+    rgba(10, 25, 47, 0.12) 100%
+  );
+}
+
+.ref-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+}
+
+.ref-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(15, 34, 61, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  margin-bottom: 1.25rem;
+}
+
+.ref-hero-title {
+  font-size: clamp(2.15rem, 4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.ref-hero-desc {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: rgba(226, 232, 240, 0.88);
+  margin-bottom: 1.75rem;
+}
+
+.ref-hero-btn-white {
+  background-color: #ffffff;
+  color: #0a192f !important;
+  border: 1.5px solid #ffffff;
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 0.65rem 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  box-shadow: 0 8px 20px rgba(4, 12, 26, 0.22);
+}
+
+.ref-hero-btn-white:hover {
+  background-color: #f8fafc;
+  color: #0a192f !important;
+}
+
+.ref-hero-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 54px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+@media (max-width: 991.98px) {
+  .ref-hero {
+    padding-top: 2.75rem;
+    padding-bottom: 3.5rem;
+  }
+  .ref-hero-bg-photo {
+    width: 100%;
+    opacity: 0.28;
+  }
+  .ref-hero-bg-photo::before {
+    background: linear-gradient(180deg, rgba(10, 25, 47, 0.72) 0%, #0a192f 100%);
+  }
+  .ref-hero-content {
+    max-width: 100%;
+  }
+}
+
+/* D. Overlapping White Quick Actions Strip */
+.ref-quick-strip-wrap {
+  position: relative;
+  z-index: 5;
+  margin-top: -36px;
+}
+
+.ref-quick-strip {
+  background-color: var(--bg-surface-card, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(10, 25, 47, 0.08);
+  overflow: hidden;
+}
+
+.ref-quick-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.05rem 1.25rem;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.ref-quick-item:hover {
+  background-color: var(--bg-surface, #f8fafc);
+  transform: translateY(-2px);
+}
+
+.ref-quick-item-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(231, 47, 61, 0.08);
+  color: #e72f3d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.ref-quick-divider {
+  border-right: 1px solid var(--border-light, #e2e8f0);
+}
+
+@media (max-width: 991.98px) {
+  .ref-quick-strip-wrap {
+    margin-top: 1.25rem;
+  }
+  .ref-quick-divider {
+    border-right: none;
+    border-bottom: 1px solid var(--border-light, #e2e8f0);
+  }
+}
+
+/* Section Eyebrow */
+.ref-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e72f3d;
+  margin-bottom: 0.35rem;
+}
+
+.ref-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background-color: #e72f3d;
+  border-radius: 2px;
+}
+
+.ref-eyebrow-center::after {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background-color: #e72f3d;
+  border-radius: 2px;
+}
+
+/* E. Official Services 4-Column Cards */
+.ref-service-card {
+  background-color: var(--bg-surface-card, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 14px;
+  padding: 1.35rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.2s ease;
+}
+
+.ref-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(10, 25, 47, 0.09);
+  border-color: rgba(231, 47, 61, 0.35);
+}
+
+.ref-service-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.ref-fee-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 8px;
+  background-color: #fef3c7;
+  color: #78350f;
+  font-weight: 700;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme='dark'] .ref-fee-pill {
+  background-color: rgba(245, 158, 11, 0.18);
+  color: #fde68a;
+}
+
+.ref-circle-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #e72f3d;
+  color: #ffffff !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.ref-service-card:hover .ref-circle-arrow {
+  background-color: #c81e2b;
+  transform: translateX(3px);
+}
+
+/* F. Split Official EGP Fee Estimator (Dark Navy Left + Light Right) */
+.ref-estimator-shell {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-light, #e2e8f0);
+  box-shadow: 0 12px 30px rgba(10, 25, 47, 0.08);
+}
+
+.ref-estimator-left {
+  background-color: #0a192f;
+  color: #ffffff;
+  padding: 2rem;
+}
+
+.ref-estimator-right {
+  background-color: var(--bg-surface-card, #ffffff);
+  padding: 2rem;
+}
+
+.ref-estimator-total-bar {
+  background-color: #fff1f2;
+  border: 1px solid rgba(231, 47, 61, 0.22);
+  border-radius: 10px;
+  padding: 0.85rem 1.1rem;
+}
+
+[data-theme='dark'] .ref-estimator-total-bar {
+  background-color: rgba(231, 47, 61, 0.16);
+}
+
+.ref-estimator-spec {
+  background-color: var(--bg-surface, #f8fafc);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  height: 100%;
+}
+
+/* G. How It Works — 4 Steps with Connecting Arrows */
+.ref-process-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  position: relative;
+}
+
+.ref-process-step {
+  position: relative;
+  text-align: center;
+  padding: 1rem 0.75rem;
+}
+
+.ref-process-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background-color: #fff1f2;
+  color: #e72f3d;
+  border: 1px solid rgba(231, 47, 61, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  margin-bottom: 0.9rem;
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+[data-theme='dark'] .ref-process-icon {
+  background-color: rgba(231, 47, 61, 0.16);
+}
+
+.ref-process-step:hover .ref-process-icon {
+  transform: translateY(-3px);
+}
+
+.ref-process-arrow {
+  position: absolute;
+  top: 2.2rem;
+  right: -0.9rem;
+  color: #94a3b8;
+  font-size: 1.15rem;
+  pointer-events: none;
+}
+
+@media (max-width: 991.98px) {
+  .ref-process-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ref-process-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ref-process-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* H. 7-Column License Categories Strip on Desktop */
+.ref-classes-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.ref-class-card {
+  background-color: var(--bg-surface-card, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 12px;
+  padding: 0.9rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.2s ease;
+}
+
+.ref-class-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(10, 25, 47, 0.09);
+  border-color: rgba(231, 47, 61, 0.35);
+}
+
+.ref-class-specs {
+  font-size: 0.73rem;
+  text-align: left;
+  border-top: 1px solid var(--border-light, #e2e8f0);
+  padding-top: 0.55rem;
+  margin-top: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 1279.98px) {
+  .ref-classes-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991.98px) {
+  .ref-classes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ref-classes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* I. About Licentra 3-Column Feature List */
+.ref-about-pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  background-color: var(--bg-surface-card, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.ref-about-pillar:hover {
+  transform: translateX(3px);
+  border-color: rgba(231, 47, 61, 0.35);
+}
+
+.ref-about-pillar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: #fff1f2;
+  color: #e72f3d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* J. Horizontal News Cards */
+.ref-news-card {
+  background-color: var(--bg-surface-card, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  height: 100%;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.2s ease;
+}
+
+.ref-news-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(10, 25, 47, 0.08);
+  border-color: rgba(231, 47, 61, 0.35);
+}
+
+.ref-news-thumb {
+  width: 38%;
+  min-width: 150px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ref-news-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.38s ease;
+}
+
+.ref-news-card:hover .ref-news-thumb img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 575.98px) {
+  .ref-news-card {
+    flex-direction: column;
+  }
+  .ref-news-thumb {
+    width: 100%;
+    height: 170px;
+  }
+}
+
+/* K. Final Crimson CTA Banner */
+.ref-cta-banner {
+  position: relative;
+  background: linear-gradient(100deg, #d61f2c 0%, #e72f3d 62%, #b91c28 100%);
+  color: #ffffff;
+  overflow: hidden;
+  padding: 2.5rem 0;
+}
+
+.ref-cta-bg-car {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 36%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.28;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ref-service-card,
+  .ref-class-card,
+  .ref-news-card,
+  .ref-news-thumb img,
+  .ref-quick-item,
+  .ref-process-icon,
+  .ref-about-pillar,
+  .ref-circle-arrow {
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,382 @@
+/* ==========================================================================
+   Licentra Flagship UI/UX Polish Layer
+   Preserves Licentra identity (#E72F3D Crimson + #0A192F Navy + Poppins)
+   while elevating depth, glassmorphism, micro-interactions, and typography.
+   ========================================================================== */
+
+/* 1. Typography & Tabular Numerals */
+h1, h2, h3, .hero-title, .home-hero-title, .section-title {
+  letter-spacing: -0.025em;
+}
+
+.metric-card .fs-3,
+.metric-card .fs-4,
+.stat-number,
+.licentra-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. Frosted Glass Sticky Navbar & Refined Active Links */
+.licentra-navbar {
+  transition: background-color 0.28s ease, box-shadow 0.28s ease, backdrop-filter 0.28s ease;
+}
+
+.licentra-navbar.scrolled {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(10, 25, 47, 0.08);
+}
+
+.licentra-navbar .nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.licentra-navbar .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 2px;
+  height: 2.5px;
+  border-radius: 4px;
+  background: var(--licentra-red, #e72f3d);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.licentra-navbar .nav-link:hover::after,
+.licentra-navbar .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* 3. Primary Button Sheen Sweep Micro-Interaction */
+.btn-licentra-primary {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(231, 47, 61, 0.26);
+}
+
+.btn-licentra-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-licentra-primary:hover::before {
+  left: 140%;
+}
+
+.btn-licentra-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(231, 47, 61, 0.36);
+}
+
+/* 4. Elevated Cards with Subtle Top Accent Bar on Hover */
+.service-card,
+.license-class-card,
+.test-type-card,
+.metric-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-light, rgba(15, 23, 42, 0.08));
+}
+
+.service-card::before,
+.license-class-card::before,
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--licentra-red, #e72f3d), #ff6b6b);
+  opacity: 0;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: opacity 0.25s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card:hover::before,
+.license-class-card:hover::before,
+.metric-card:hover::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.service-card:hover,
+.license-class-card:hover,
+.test-type-card:hover {
+  border-color: rgba(231, 47, 61, 0.28);
+}
+
+/* Smooth image zoom on cards */
+.news-card-img-wrap {
+  overflow: hidden;
+}
+
+.news-card-img-wrap img,
+.license-class-card img {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.news-card:hover .news-card-img-wrap img {
+  transform: scale(1.06);
+}
+
+.license-class-card:hover img {
+  transform: scale(1.07) translateY(-2px);
+}
+
+/* 5. Scroll-Reveal System */
+.licentra-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.licentra-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 6. Live Status Pulsing Dot */
+@keyframes licentraPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(22, 163, 74, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+  }
+}
+
+.licentra-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: licentraPulseRing 2.2s infinite;
+}
+
+/* 7. Citizen Portal Sub-Navigation Strip */
+.citizen-subnav {
+  background: var(--bg-surface, #ffffff);
+  border-bottom: 1px solid var(--border-light, #e2e8f0);
+  position: sticky;
+  top: 0;
+  z-index: 1010;
+  backdrop-filter: blur(10px);
+}
+
+.citizen-subnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-secondary, #475569);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+  white-space: nowrap;
+}
+
+.citizen-subnav-link:hover {
+  background: rgba(231, 47, 61, 0.08);
+  color: var(--licentra-red, #e72f3d);
+}
+
+.citizen-subnav-link.active {
+  background: var(--licentra-red, #e72f3d);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(231, 47, 61, 0.28);
+}
+
+/* 8. Executive Hero Banner (Citizen & Admin Cohesion) */
+.portal-hero-banner {
+  background: linear-gradient(135deg, #0a192f 0%, #13294b 58%, #1e293b 100%);
+  border-radius: 1.25rem;
+  padding: 2rem 2.25rem;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(10, 25, 47, 0.16);
+}
+
+.portal-hero-banner::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -8%;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(231, 47, 61, 0.28) 0%, rgba(231, 47, 61, 0) 70%);
+  pointer-events: none;
+}
+
+.portal-hero-banner::after {
+  content: '';
+  position: absolute;
+  bottom: -45%;
+  left: 25%;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0) 70%);
+  pointer-events: none;
+}
+
+/* 9. Quick Action Tiles (Citizen & Admin) */
+.quick-action-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border-light, #e2e8f0);
+  background: var(--bg-surface, #ffffff);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease,
+              border-color 0.22s ease;
+}
+
+.quick-action-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(231, 47, 61, 0.35);
+  box-shadow: 0 12px 24px rgba(10, 25, 47, 0.08);
+}
+
+.quick-action-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* 10. Executive KPI Icon Badge & Sparkline Layout */
+.kpi-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+/* 11. Holographic Sheen on Egyptian Digital License Card */
+.license-card-mockup {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 18px 38px rgba(10, 25, 47, 0.22);
+}
+
+.license-card-mockup::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.08) 48%,
+    rgba(255, 255, 255, 0) 65%
+  );
+  pointer-events: none;
+}
+
+/* 12. Refined Admin Tab Pill Switcher & Data Tables */
+.admin-tab-switcher,
+.operations-tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  background: var(--bg-surface, #ffffff);
+  padding: 0.4rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-light, #e2e8f0);
+  box-shadow: 0 4px 14px rgba(10, 25, 47, 0.04);
+}
+
+.admin-tab-btn,
+.operations-tab-btn {
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 0.55rem 1rem !important;
+  font-size: 0.86rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--text-secondary, #475569);
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-tab-btn:hover,
+.operations-tab-btn:hover {
+  background: rgba(231, 47, 61, 0.08);
+  color: var(--licentra-red, #e72f3d);
+}
+
+.admin-tab-btn.active,
+.operations-tab-btn.active {
+  background: var(--licentra-red, #e72f3d) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 14px rgba(231, 47, 61, 0.26);
+}
+
+.licentra-data-table thead th {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  color: var(--text-muted, #64748b);
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+.licentra-data-table tbody tr {
+  transition: background-color 0.16s ease;
+}
+
+/* 13. Reduced-Motion Safeguards */
+@media (prefers-reduced-motion: reduce) {
+  .licentra-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .licentra-live-dot,
+  .btn-licentra-primary::before,
+  .news-card-img-wrap img,
+  .license-class-card img,
+  .quick-action-tile {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
