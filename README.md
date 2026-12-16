@@ -1,124 +1,226 @@
 <div align="center">
-  <img src="./frontend/public/assets/images/brand/logo.svg" alt="Licentra Logo" width="260" />
+  <img src="./frontend/public/assets/images/brand/logo.svg" alt="Licentra — DVLD Digital Platform Logo" width="240" />
 
   <h1>Licentra — Driving &amp; Vehicle License Department (DVLD) Digital Platform</h1>
 
   <p>
-    A full-stack digital government licensing platform for Egyptian driving license services — uniting citizen self-service applications, supporting document verification, sequential driving examinations, EGP fee &amp; receipt management, and RBAC-protected staff operations.
+    <strong>End-to-end digital government licensing platform for Egyptian driving license services — uniting public service discovery, citizen self-service applications, sequential driving examinations, EGP fee &amp; receipt management, and RBAC-governed staff operations.</strong>
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=000" alt="React 19" />
-    <img src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=fff" alt="Vite 6" />
-    <img src="https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=fff" alt="Bootstrap 5" />
-    <img src="https://img.shields.io/badge/Node.js-20+-339933?logo=nodedotjs&logoColor=fff" alt="Node.js 20+" />
-    <img src="https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=fff" alt="Express 4" />
-    <img src="https://img.shields.io/badge/MongoDB-Mongoose_8-47A248?logo=mongodb&logoColor=fff" alt="MongoDB & Mongoose 8" />
+    <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=000" alt="React 19" />
+    <img src="https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=fff" alt="Vite 6" />
+    <img src="https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=fff" alt="Bootstrap 5.3" />
+    <img src="https://img.shields.io/badge/Node.js-20+-339933?style=flat-square&logo=nodedotjs&logoColor=fff" alt="Node.js 20+" />
+    <img src="https://img.shields.io/badge/Express-4-000000?style=flat-square&logo=express&logoColor=fff" alt="Express 4" />
+    <img src="https://img.shields.io/badge/MongoDB-Mongoose_8-47A248?style=flat-square&logo=mongodb&logoColor=fff" alt="MongoDB & Mongoose 8" />
+    <img src="https://img.shields.io/badge/OpenAPI-3.0-6BA539?style=flat-square&logo=openapiinitiative&logoColor=fff" alt="OpenAPI 3.0" />
+    <img src="https://img.shields.io/badge/CI-GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=fff" alt="GitHub Actions CI" />
   </p>
 
   <p>
-    <strong>Designed &amp; Developed by <a href="https://github.com/nouramaherelamin">Noura Maher</a></strong>
-    &nbsp;&middot;&nbsp;
-    <a href="https://github.com/nouramaherelamin">GitHub</a>
-    &nbsp;&middot;&nbsp;
-    <a href="https://www.linkedin.com/in/nouramaherelamin/">LinkedIn</a>
+    <a href="#project-overview">Overview</a> &middot;
+    <a href="#key-features">Features</a> &middot;
+    <a href="#application-screenshots">Screenshots</a> &middot;
+    <a href="#system-architecture">Architecture</a> &middot;
+    <a href="#installation-and-setup">Setup</a> &middot;
+    <a href="#documentation-index">Docs</a>
   </p>
 </div>
 
 ---
 
-## Overview
+## Project Overview
 
-**Licentra** is a production-structured full-stack web application modeled after the Egyptian Driving &amp; Vehicle License Department (DVLD). It serves three distinct audiences through one cohesive architecture:
+**Licentra** is a full-stack web application modeled after the operational workflows of the **Egyptian Driving & Vehicle License Department (DVLD)**. Designed and engineered as a production-structured modular monolith with a multi-portal React SPA, Licentra digitizes the entire driving license lifecycle — from initial eligibility checks and document verification to sequential testing, EGP fee settlement, license issuance, detention management, and immutable operational auditing.
 
-1. **Public Website** — Discover official services, compare all 7 Egyptian license classes, calculate authoritative EGP fees, review sequential examination requirements, and read official announcements.
-2. **Citizen Portal** — Register with Egyptian 14-digit National ID parsing, run live eligibility checks, upload and manage required supporting documents, submit applications, settle official EGP fees (local-dev simulated gateway), book/reschedule examination slots, inspect licenses, and print receipts.
-3. **Staff &amp; Admin Operations Portal** — Role-based dashboard (`RBAC`) for reviewing citizen applications and supporting documents, grading Vision/Written/Practical tests, creating examination slots, recording counter cash payments, issuing refunds, viewing issued licenses, and inspecting immutable audit logs.
+The platform serves three distinct user groups through a unified codebase and role-isolated architecture:
+
+| Portal | Audience | Core Capabilities |
+|---|---|---|
+| **Public Portal** | Prospective applicants & citizens | Explore all 7 licensing services, compare 7 Egyptian license classes, calculate server-authoritative EGP fees, review sequential test rules, and read official advisories. |
+| **Citizen Self-Service Portal** | Authenticated citizens | Register with 14-digit Egyptian National ID parsing, complete a 5-step guided application wizard, upload/manage supporting documents, settle EGP fees, book/reschedule exam slots, inspect active licenses, and print receipts. |
+| **Staff & Admin Operations Portal** | Branch staff & administrators | Role-based operations console (`7` roles, `40+` granular permissions) for reviewing applications and documents, grading Vision/Written/Practical exams, managing exam slots, collecting counter cash, processing refunds, managing detentions, and auditing system activity. |
 
 ---
 
-## Screenshots
+## Problem Statement & Project Objectives
 
-### Public Home Page (Desktop 1440px)
-![Licentra Home Page](./docs/screenshots/home-desktop.png)
+Traditional driver licensing departments often suffer from fragmented in-person paperwork, unclear eligibility prerequisites, manual fee calculations, double-booked examination schedules, and limited audit traceability across staff actions.
+
+**Licentra** was built to address these operational bottlenecks with the following objectives:
+
+1. **Eliminate Front-Desk Friction**: Replace manual intake with automated server-side eligibility checks (age in `Africa/Cairo` timezone, active license checks, detention blocks, and prerequisite enforcement).
+2. **Enforce Domain Integrity**: Model the 7-state application lifecycle and strict sequential testing progression (`Vision → Written → Practical`) through deterministic backend state machines rather than client-side assumptions.
+3. **Guarantee Financial Accuracy**: Compute all licensing, exam, and fine amounts authoritatively on the server in integer piasters (`1 EGP = 100 piasters`), guarded by idempotency keys and duplicate-payment prevention.
+4. **Enforce Least-Privilege Operations**: Separate citizen and staff authentication audiences and govern every operational endpoint with granular Role-Based Access Control (RBAC) and immutable audit logging.
+5. **Deliver Enterprise-Grade Engineering Quality**: Pair clean UI/UX with OpenAPI 3.0 documentation, structured logging, automated unit/integration tests, and GitHub Actions CI.
+
 ---
 
-## Core Features
+## Key Features
 
-### Citizen &amp; Public Experience
+### Public Experience
 - **7 Official Licensing Services**: First-Time Local License, License Renewal, Lost Replacement, Damaged Replacement, Detained License Release, International Driving Permit (IDP), and Test Retake.
-- **Interactive Official EGP Fee Estimator**: Computes live server-configured application fees, class issuance fees, minimum age, validity, and required documents.
-- **5-Step Guided Application Wizard**: Service &amp; license class selection → Live server eligibility check → Per-requirement supporting document upload (auto-matching valid existing documents, JPG/PNG/PDF validation, replace/remove/delete pending files) → Review &amp; Submit → Authoritative EGP payment.
-- **Test Appointments &amp; Licenses**: Self-bookable examination slot browser filtered by test type (`Vision`, `Written`, `Practical`), reschedule/cancel controls, digital license card display, and detention tracking.
-- **Payments &amp; Printable Receipts**: Itemized EGP fee breakdowns, payment history search &amp; status filters, failure recovery, duplicate payment prevention, and printable official receipts.
+- **Interactive EGP Fee Estimator**: Queries live server-configured application fees, class issuance fees, minimum age, validity duration, and required supporting documents across all 7 Egyptian license classes.
+- **Examination & Advisories Directory**: Detailed overview of Vision, Written, and Practical exam requirements alongside published official news announcements.
+- **Responsive Design & Theme Support**: Mobile-friendly layout with Light and Dark theme support and reduced-motion accessibility rules.
 
-### Staff &amp; Admin Portal (RBAC)
-- **Granular Role-Based Access Control**: Dual-audience JWT authentication (`citizen` vs `staff`) with HTTP-only refresh token cookies, CSRF header protection (`X-Requested-With: dvld-web`), and permission-gated UI &amp; API routes.
-- **Application &amp; Document Review Drawer**: Inspect submitted citizen applications, accept/reject pending documents, and approve or reject applications with mandatory reasons.
-- **Operations Center**: Test grading queue, examination slot creation, issued licenses registry, counter cash payment collection (`payments.collect_cash`), RBAC-authorized refunds (`payments.refund`), staff user directory, and searchable audit logs.
+### Citizen Self-Service Portal
+- **Egyptian Identity Validation**: Registration and profile workflows structurally parse 14-digit Egyptian National IDs (century, birth date, governorate code, and gender parity) and normalize `+20` Egyptian mobile numbers.
+- **5-Step Guided Application Wizard**:
+  1. Service & License Class selection
+  2. Live server-side eligibility verification
+  3. Per-requirement supporting document upload (auto-matching valid existing documents, JPG/PNG/PDF validation, replace/remove/delete pending files)
+  4. Application summary review & submission
+  5. Server-verified EGP fee settlement
+- **Self-Service Test Scheduling**: Browse available examination slots filtered by test type, book appointments, and reschedule or cancel within policy rules.
+- **Digital Licenses & Printable Receipts**: View issued local/international licenses, detention status, itemized EGP payment history, and printable official receipts.
+
+### Staff & Admin Operations Portal (RBAC)
+- **7 Built-In System Roles**: `system_admin`, `branch_manager`, `licensing_officer`, `counter_clerk`, `examiner`, `traffic_officer`, and `content_editor` — backed by 40+ fine-grained permission keys.
+- **Application & Document Review Queue**: Inspect citizen submissions, accept or reject uploaded supporting documents, and approve or reject applications with mandatory recorded reasons.
+- **Examination & Slot Operations**: Create and manage examination slots, record Vision/Written/Practical results, and enforce sequential pass prerequisites.
+- **Financial & Registry Controls**: Record counter cash payments (`payments.collect_cash`), execute authorized refunds (`payments.refund`), manage license detentions/releases, and search immutable audit logs.
+
+---
+
+## Application Screenshots
+
+### Public Home Page — Services, EGP Fee Estimator & 7 License Categories
+![Licentra Public Home Page](./docs/screenshots/home-desktop.png)
+
+### Citizen Application Wizard — Supporting Documents & Auto-Attachment
+![Citizen Application Wizard — Supporting Documents Step](./docs/screenshots/apply-documents.png)
+
+### Citizen Portal — Server-Verified EGP Payments & Official Receipts
+![Citizen Payments and Official Receipts](./docs/screenshots/citizen-payments.png)
+
+### Staff & Admin Operations Center — Live Payment Ledger & RBAC Controls
+![Admin Operations Center — Payment Ledger](./docs/screenshots/admin-payments.png)
+
+---
+
+## Technology Stack
+
+| Layer | Technologies | Engineering Rationale |
+|---|---|---|
+| **Frontend** | React 19, React Router 7, Vite 6, Bootstrap 5.3, Bootstrap Icons | Fast HMR and production bundling via Vite 6; route-level `React.lazy` code splitting keeps initial load fast while Bootstrap 5 + custom CSS tokens provide a consistent, responsive design system. |
+| **Backend** | Node.js 20+ (ES Modules), Express 4, Zod, Pino, `node-cron` | Clean modular monolith structure with schema-first request validation (`zod`), structured JSON logging (`pino`), and timezone-aware background jobs (`Africa/Cairo`). |
+| **Database & Storage** | MongoDB, Mongoose 8, Multer, `file-type`, Sharp, Local Disk / Cloudinary | Flexible document modeling with strict Mongoose schemas, partial unique indexes, multi-document ACID transactions (on Replica Set/Atlas), magic-byte file verification, and pluggable media storage. |
+| **Security & Auth** | Argon2, `jsonwebtoken`, Helmet, CORS, `express-rate-limit`, `cookie-parser` | Memory-hard Argon2 password hashing, dual-audience short-lived JWTs stored in memory, HTTP-only rotating refresh cookies, CSRF header validation, and input sanitization. |
+| **API Docs & QA** | OpenAPI 3.0 (`swagger-ui-express`), Vitest 3, Supertest, ESLint 9, GitHub Actions | Interactive `/api/docs` Swagger UI, automated unit & integration test suites against a real MongoDB Replica Set in CI, and strict linting across both workspaces. |
 
 ---
 
 ## System Architecture
 
+Licentra is organized as a **3-shell React Single Page Application** communicating over REST (`/api/v1`) with a **domain-modular Express backend**. The backend supports both traditional long-running Node.js servers (with scheduled cron jobs) and serverless execution (`backend/api/index.js` + `backend/vercel.json`).
+
 ```mermaid
 flowchart TB
     Public["Public Visitor\n(Services · Classes · Fee Estimator · News)"]
-    Citizen["Citizen Portal\n(Wizard · Documents · Appointments · Payments)"]
+    Citizen["Citizen Portal\n(5-Step Wizard · Documents · Slots · Payments)"]
     Staff["Staff / Admin Portal\n(Review · Grading · Cash · Refunds · Audit)"]
 
-    subgraph Frontend["Frontend SPA (React 19 + React Router 7 + Vite 6 + Bootstrap 5)"]
-        Layouts["PublicLayout · UserLayout · AdminLayout\n(Route-Level Code Splitting + Shared CopyrightNotice)"]
-        Services["API Client (Memory JWT + Auto-Refresh + CSRF)\npublicService · citizenService · adminService · authService"]
+    subgraph Frontend["Frontend SPA (React 19 · React Router 7 · Vite 6 · Bootstrap 5)"]
+        Layouts["PublicLayout · UserLayout · AdminLayout\n(Route-Level Code Splitting & Theme Context)"]
+        Client["API Client (Memory JWT · Auto-Refresh · CSRF Header)\npublicService · citizenService · adminService · authService"]
     end
 
     subgraph Backend["Backend Modular Monolith (Node.js 20+ · Express 4 · /api/v1)"]
-        MW["Helmet · CORS · Rate Limiters · Zod Validation · Auth & RBAC · Idempotency"]
-        Modules["Auth · People · Applications · Documents · Payments · Testing · Licensing · News · Notifications · Audit · Dashboard"]
-        Cron["Background Jobs (node-cron)\nHold Expiry · Unpaid Expiry · Reminders · Reconciliation"]
+        MW["Security & Pipeline Middleware\nRequest ID · Pino · Helmet · CORS · Rate Limiter · Sanitize · Zod · Auth/RBAC · Idempotency"]
+        Modules["Domain Modules\nAuth · People · Applications · Documents · Files · Payments\nTesting · Licensing · Reference · News · Notifications · Audit · Dashboard"]
+        Jobs["Background Cron Jobs (node-cron · Africa/Cairo)\nDistributed JobLock · Hold Expiry · Unpaid Expiry · Reminders · Reconciliation"]
     end
 
-    DB[("MongoDB\n(Mongoose 8 · Standalone Fallback & Replica Set ACID)")]
-    Files[("File Storage\n(Multer + Magic-Byte Check + Sharp)")]
+    DB[("MongoDB / Mongoose 8\nAdaptive ACID Transactions")]
+    Storage[("File Storage\nMulter + Magic-Byte Check + Sharp\n(Local Disk / Optional Cloudinary)")]
 
     Public --> Layouts
     Citizen --> Layouts
     Staff --> Layouts
-    Layouts --> Services
-    Services -->|REST JSON + Refresh Cookies| MW
+    Layouts --> Client
+    Client -->|REST JSON + HTTP-Only Refresh Cookies| MW
     MW --> Modules
     Modules --> DB
-    Modules --> Files
-    Cron --> DB
+    Modules --> Storage
+    Jobs --> DB
 ```
 
 ---
 
-## Folder Structure
+## Application Lifecycle & Workflow
+
+Every citizen application follows a deterministic **7-state workflow** enforced by `backend/src/modules/applications/statusMachine.js`. Direct services (such as Lost/Damaged Replacement or IDP) transition straight to `ready_for_issuance` after approval, whereas First-Time Local License and Renewal applications enforce sequential testing before issuance.
+
+```mermaid
+stateDiagram-v2
+    [*] --> pending_payment : Application Created (Eligibility Verified)
+    pending_payment --> submitted : EGP Fee Paid (Online / Counter Cash)
+    pending_payment --> cancelled : Citizen Cancelled / Unpaid Expiry Job
+
+    submitted --> in_progress : Staff Approved (Requires Sequential Tests)
+    submitted --> ready_for_issuance : Staff Approved (Direct Service)
+    submitted --> rejected : Staff Rejected (Mandatory Reason)
+    submitted --> cancelled : Cancelled
+
+    in_progress --> ready_for_issuance : All Required Tests Passed\n(Vision → Written → Practical)
+    in_progress --> completed : Direct Completion
+    in_progress --> rejected : Rejected
+    in_progress --> cancelled : Cancelled
+
+    ready_for_issuance --> completed : License Issued / Released
+    ready_for_issuance --> rejected : Rejected
+    ready_for_issuance --> cancelled : Cancelled
+
+    completed --> [*]
+    rejected --> [*]
+    cancelled --> [*]
+```
+
+---
+
+## Project Structure
 
 ```text
 DVLD/
-├── frontend/                  # React 19 + Vite 6 SPA (ES Modules & JSX)
-│   ├── public/assets/         # Brand logos, vehicle class illustrations, icons, photography
+├── .github/
+│   └── workflows/
+│       └── ci.yml                   # GitHub Actions CI: MongoDB 7 RS, lint, tests & build
+├── backend/                         # Node.js 20+ / Express / Mongoose REST API
+│   ├── api/index.js                 # Vercel serverless entry point
 │   ├── src/
-│   │   ├── components/        # Common UI (CopyrightNotice, Reveal, Skeletons, Toast) & layout chrome
-│   │   ├── context/           # AuthContext & ThemeContext (Light / Dark)
-│   │   ├── hooks/             # useAuth, useTheme
-│   │   ├── layouts/           # PublicLayout, UserLayout, AdminLayout
-│   │   ├── pages/             # public/, auth/, user/, admin/
-│   │   ├── services/          # apiClient, authService, publicService, citizenService, adminService
-│   │   ├── styles/            # licentra.css, overrides.css, premium.css, motion.css, homeReference.css
-│   │   └── utils/             # Formatters (EGP piasters, dates, statuses) & Egyptian NID validators
-│   └── tests/                 # Frontend unit tests (Vitest)
-├── backend/                   # Node.js 20+ + Express + Mongoose REST API
+│   │   ├── config/                  # Env validation, CORS, DB, Pino logger, domain constants
+│   │   ├── docs/                    # OpenAPI 3.0 YAML & Swagger UI mount (/api/docs)
+│   │   ├── jobs/                    # 5 locked node-cron maintenance jobs (Africa/Cairo)
+│   │   ├── modules/                 # Domain modules: applications, audit, auth, dashboard,
+│   │   │                            #   documents, files, licensing, me, news, notifications,
+│   │   │                            #   payments (with provider registry), people, public,
+│   │   │                            #   reference, roles, testing, users
+│   │   ├── seeds/                   # Idempotent seeders (countries, classes, roles, admin, demo)
+│   │   ├── shared/                  # Middleware (auth, RBAC, idempotency, upload, rate limit),
+│   │   │                            #   storage adapters, Egyptian NID/phone validators, transactions
+│   │   ├── app.js                   # Express app factory (Supertest-ready)
+│   │   └── server.js                # HTTP server + cron bootstrap
+│   ├── tests/
+│   │   ├── unit/                    # NID, phone, Arabic normalization, HTML sanitizer, state machine
+│   │   └── integration/             # 7 end-to-end Supertest suites covering Phases 1–7
+│   └── .env.example
+├── frontend/                        # React 19 + Vite 6 SPA
+│   ├── public/assets/               # Brand SVGs, license class illustrations, photography
 │   ├── src/
-│   │   ├── config/            # Environment validation, CORS, DB, logger, frozen domain constants
-│   │   ├── jobs/              # Scheduled maintenance jobs (node-cron)
-│   │   ├── modules/           # auth, people, applications, documents, payments, testing, licensing, news, audit, dashboard
-│   │   ├── seeds/             # Idempotent seeders (reference catalogs, roles, admin, demo accounts)
-│   │   └── shared/            # Middleware, error codes, storage, transaction helper
-│   └── tests/                 # Backend unit & integration tests (Vitest + Supertest)
-├── docs/                      # Architecture, SRS, OpenAPI spec, ERD, Workflows, Attribution & Screenshots
+│   │   ├── components/              # Common UI (Charts, ErrorBoundary, Toast, Skeletons) & chrome
+│   │   ├── context/                 # AuthContext & ThemeContext (Light / Dark)
+│   │   ├── hooks/                   # useAuth, useTheme
+│   │   ├── layouts/                 # PublicLayout, UserLayout, AdminLayout
+│   │   ├── pages/                   # public/ (11), auth/ (2), user/ (5), admin/ (3)
+│   │   ├── services/                # apiClient + domain API service modules
+│   │   ├── styles/                  # Design tokens, layout overrides, motion & accessibility CSS
+│   │   └── utils/                   # EGP piaster formatters & Egyptian NID/phone validators
+│   ├── tests/app.test.js            # Frontend validation, formatting & asset integrity tests
+│   └── .env.example
+├── docs/                            # SRS, Architecture, ERD, OpenAPI, Workflows, PDF Report & Screenshots
 ├── .editorconfig
 ├── .gitignore
 └── README.md
@@ -126,94 +228,177 @@ DVLD/
 
 ---
 
-## Local Installation &amp; Setup
+## Technical Implementation
+
+### 1. Dual-Audience Authentication & 7-Role RBAC
+- **Audience Isolation**: Citizen (`citizen`) and Staff (`staff`) sessions use separate refresh cookies (`dvld_rt_c` and `dvld_rt_s`), independent token lifetimes (`15m` citizen / `10m` staff access tokens), and memory-only JWT storage in the browser (`never` written to `localStorage`).
+- **CSRF & Brute-Force Protection**: Auth endpoints enforce `X-Requested-With: dvld-web`, HTTP-only cookies, Argon2 password hashing, account lockout after 5 failed attempts (15 minutes), and route-level rate limiting.
+- **Granular Permissions**: Every staff endpoint is protected by permission middleware checking keys from the canonical `PERMISSIONS` catalog (e.g., `applications.review`, `documents.review`, `payments.collect_cash`, `payments.refund`, `tests.record`, `detentions.create`, `audit.view`).
+
+### 2. Egyptian Domain Validation & Eligibility Engine
+- **14-Digit National ID Parser** (`egyptianNationalId.js`): Normalizes Arabic-Indic digits, validates century (`2`/`3`), real calendar birth date against `Africa/Cairo` today, approved governorate codes, and gender parity.
+- **Active Uniqueness Guards**: `eligibilityEngine.js` builds deterministic active-application keys (e.g., `NLL:<personId>:<classId>`, `LIC:<sourceLicenseId>`) to prevent duplicate concurrent applications.
+
+### 3. Authoritative EGP Payments & Idempotency
+- **Integer Piaster Arithmetic**: All fees are stored and calculated on the server in integer piasters (`1 EGP = 100 piasters`) to avoid floating-point rounding defects. Client-supplied totals are ignored.
+- **Idempotency Middleware** (`idempotency.js`): Critical mutating routes require an `Idempotency-Key` header hashed with user scope, HTTP method, path, and payload hash, caching 2xx responses in MongoDB with a 24-hour TTL and returning `409 IDEMPOTENCY_CONFLICT` on mismatched payload reuse.
+- **Pluggable Payment Providers**: Implemented via a provider registry supporting `simulatedOnline` (local development), `counterCash` (staff counter collection), and a `paymob` adapter stub ready for live credentials and webhook verification.
+
+### 4. Secure File Uploads & Media Processing
+- **Magic-Byte Inspection**: `upload.js` buffers uploads in memory via Multer and validates actual binary headers using `file-type` rather than trusting client MIME headers or file extensions.
+- **Image Normalization & Pluggable Storage**: Images are processed with `sharp` and persisted to local disk (`./storage`) or optionally to Cloudinary when credentials are configured.
+
+### 5. Distributed-Lock Background Jobs
+Five `node-cron` jobs run on `Africa/Cairo` schedules wrapped in MongoDB `JobLock` leases to prevent duplicate execution across instances:
+1. `expireAppointmentHolds` (every minute) — releases unpaid slot holds.
+2. `reconcilePayments` (every 5 minutes) — reconciles stale pending online payments.
+3. `sendAppointmentReminders` (hourly) — dispatches 24-hour exam reminders.
+4. `expireUnpaidApplications` (daily at 02:00 Cairo) — cancels stale unpaid applications.
+5. `notifyExpiringLicenses` (daily at 08:00 Cairo) — alerts citizens within 30 days of license expiry.
+
+---
+
+## Installation and Setup
 
 ### Prerequisites
-- **Node.js `>= 20.0.0`** and **npm**
-- **MongoDB** running locally (`mongodb://127.0.0.1:27017/dvld`) or **MongoDB Atlas**
+- **Node.js** `>= 20.0.0` and **npm**
+- **MongoDB** running locally (`mongodb://127.0.0.1:27017/dvld`) or a **MongoDB Atlas** cluster
 
-### 1. Backend Setup
+### 1. Clone the Repository
+```bash
+git clone https://github.com/nouramaherelamin/DVLD.git
+cd DVLD
+```
+
+### 2. Backend Setup
 ```bash
 cd backend
 cp .env.example .env
-# Update backend/.env with your MONGODB_URI and a strong JWT_ACCESS_SECRET
+```
+Open `backend/.env` and configure at minimum:
+- `MONGODB_URI` — your local MongoDB or Atlas connection string
+- `JWT_ACCESS_SECRET` — a strong random secret (minimum 32 characters)
+- `SEED_ADMIN_PASSWORD` — a strong unique password for the initial `system_admin` account
+
+Then install dependencies, seed reference catalogs/roles/admin, and start the API server:
+```bash
 npm install
 npm run seed
-npm run seed:demo   # Optional: creates local development demo accounts
+npm run seed:demo   # Optional: seeds local development demo citizen & branch_manager accounts
 npm run dev
 ```
-The API starts on `http://localhost:5000` (base path `/api/v1`, Swagger docs at `/api/docs`).
+- API Base URL: `http://localhost:5000/api/v1`
+- Health Check: `http://localhost:5000/api/health`
+- Interactive Swagger UI: `http://localhost:5000/api/docs`
 
-### 2. Frontend Setup
+### 3. Frontend Setup
+Open a second terminal from the repository root:
 ```bash
 cd frontend
 cp .env.example .env
-# Default VITE_API_BASE_URL=/api/v1 proxies cleanly to http://localhost:5000 via Vite
 npm install
 npm run dev
 ```
-The frontend starts on `http://localhost:5173`.
+- Frontend URL: `http://localhost:5173`
+- By default, `VITE_API_BASE_URL=/api/v1` proxies cleanly to `http://localhost:5000` through `frontend/vite.config.mjs`.
 
----
-
-## Local Development Demo Accounts
-
-When `npm --prefix backend run seed:demo` is executed locally, the Login page displays an **"Explore Demo Accounts"** helper in development builds (`import.meta.env.DEV` only — never rendered in production):
-
-| Role | Portal | Identifier / Username | Password |
-|---|---|---|---|
-| **Citizen Demo** | `/login` | `30106150101215` *(or `citizen.demo@dvld.gov.eg`)* | `DvldCitizen#2026` |
-| **Staff (`branch_manager`)** | `/admin/login` | `staff_demo` | `DvldStaff#2026` |
-
-> Never reuse local development demo passwords in production environments.
-
----
-
-## Payment System &amp; Simulation Disclosure
-
-- All fees are calculated **authoritatively on the server** in integer piasters (`1 EGP = 100 piasters`). Client-submitted amounts or statuses are ignored.
-- Online citizen payments currently use a **Local Development Simulated Gateway** (`provider: "simulated"`), clearly labeled throughout the UI. **No real card numbers, CVV values, or real money transfers are processed.**
-- Staff counter cash payments (`POST /api/v1/payments/cash`) and refunds (`POST /api/v1/payments/:id/refund`) enforce strict backend RBAC (`payments.collect_cash`, `payments.refund`) and audit logging.
-
----
-
-## Testing &amp; Quality Checks
-
+### 4. Running Tests, Linting & Production Build
 ```bash
-# Frontend: ESLint, Unit Tests, and Production Build
+# Backend ESLint & Vitest/Supertest suite
+npm --prefix backend run lint
+npm --prefix backend test
+
+# Frontend ESLint, Vitest unit tests & Vite production bundle
 npm --prefix frontend run lint
 npm --prefix frontend test
 npm --prefix frontend run build
-
-# Backend: ESLint & Automated Test Suite
-npm --prefix backend run lint
-npm --prefix backend test
 ```
 
----
-
-## Known Limitations
-
-- **External Payment Gateway**: Real card/wallet charging (e.g., Paymob, Fawry, Stripe), signed provider webhooks, and bank settlement exports require external gateway integration on the backend.
-- **Contact Form, Newsletter &amp; Live Chat**: No backend endpoints currently exist for public contact messages, newsletter subscriptions, or live chat; the UI displays transparent informational states rather than faking submissions.
-- **Standalone Local MongoDB**: Local standalone MongoDB instances do not support multi-document ACID transactions; the backend's `withTransaction` helper detects this safely in local dev, whereas production deployments should use a MongoDB Replica Set / Atlas cluster.
+> **Note:** Integration tests in `backend/tests/integration/` require a reachable MongoDB instance (the GitHub Actions CI pipeline automatically spins up MongoDB 7.0 with replica set `rs0`).
 
 ---
 
-## Documentation &amp; Attribution
+## Usage Instructions
 
-- **[Documentation Index](./docs/README.md)**
-- **[OpenAPI 3.0 Spec](./docs/api/openapi.yaml)** &amp; **[API Documentation](./docs/api/api-documentation.md)**
-- **[System Architecture](./docs/architecture/system-architecture.md)** &amp; **[Database Design](./docs/database/database-design.md)**
-- **[Attribution &amp; Third-Party Notices](./docs/ATTRIBUTION.md)**
+1. **Public Portal (`/`)**: Browse `/services`, `/license-classes`, `/driving-tests`, and `/news`, or use the live **Official EGP Fee Estimator** directly on the home page.
+2. **Citizen Self-Service (`/register`, `/login`, `/apply`, `/user/overview`)**:
+   - Register with any structurally valid 14-digit Egyptian National ID and Egyptian mobile number (`010`/`011`/`012`/`015`), or run `npm --prefix backend run seed:demo` locally and use the development-only **"Explore Demo Accounts"** helper on `/login` (`import.meta.env.DEV` only — never rendered in production builds).
+   - Launch the **5-Step Application Wizard** at `/apply`, verify eligibility, upload supporting documents (JPG/PNG/PDF up to 5 MB), submit, and complete simulated EGP payment.
+   - Manage applications (`/user/applications`), test appointments & digital licenses (`/user/licenses`, `/user/appointments`), and printable receipts (`/user/payments`).
+3. **Staff & Admin Operations (`/admin/login`, `/admin/overview`, `/admin/applications`, `/admin/operations`)**:
+   - Sign in using your seeded `system_admin` account or the local development `branch_manager` demo account.
+   - Review pending applications and documents, schedule examination slots, record Vision/Written/Practical test scores, collect counter cash payments, issue refunds, and inspect audit logs.
+4. **API Exploration (`/api/docs`)**: Open `http://localhost:5000/api/docs` to inspect and test all Public, Citizen (`/me`), and Staff endpoints defined in OpenAPI 3.0.
 
 ---
 
-<div align="center">
-  <p>
-    <strong>&copy; 2026 Noura Maher. All Rights Reserved.</strong><br />
-    Designed &amp; Developed by <a href="https://github.com/nouramaherelamin">Noura Maher</a> &middot;
-    <a href="https://github.com/nouramaherelamin">GitHub</a> &middot;
-    <a href="https://www.linkedin.com/in/nouramaherelamin/">LinkedIn</a>
-  </p>
-</div>
+## Role, Contributions & Demonstrated Skills
+
+**Role:** Full-Stack Software Engineer & System Architect (End-to-End Solo Project)
+
+**Key Contributions:**
+- Authored the complete technical specification suite (SRS, System Architecture, Database/ERD Design, OpenAPI 3.0 spec, Traceability Matrix, and Business Workflows) under [`docs/`](./docs/README.md).
+- Designed and implemented the modular Node.js/Express/MongoDB backend — including dual-audience JWT authentication, 7-role RBAC, eligibility engine, 7-state application state machine, integer piaster payment engine, idempotency middleware, magic-byte file verification, and 5 distributed-lock cron jobs.
+- Built the 3-shell React 19 SPA (`PublicLayout`, `UserLayout`, `AdminLayout`) with 20+ lazy-loaded pages, a 5-step guided application wizard, interactive EGP fee estimator, printable receipts, and RBAC-gated admin operations center.
+- Configured automated testing (Vitest + Supertest) and GitHub Actions CI/CD pipelines.
+
+**Demonstrated Engineering Competencies:**
+- Full-stack JavaScript architecture (React 19, Vite 6, Node.js 20+, Express 4, MongoDB/Mongoose 8)
+- Domain-driven business workflow & state-machine design
+- Application security (Argon2, dual-audience JWTs, HTTP-only refresh rotation, CSRF defenses, RBAC, magic-byte upload inspection)
+- Financial & concurrency engineering (integer currency arithmetic, idempotency keys, ACID transactions, distributed cron locks)
+- Technical documentation, OpenAPI 3.0 contract design, and automated QA/CI
+
+---
+
+## Challenges, Technical Decisions & Known Limitations
+
+### Key Technical Decisions
+- **Adaptive MongoDB Transactions (`withTransaction`)**: Local standalone MongoDB installations do not support multi-document ACID transactions. The `withTransaction` helper detects replica-set capability at runtime — executing snapshot/majority ACID transactions on MongoDB Replica Sets / Atlas while falling back cleanly for zero-friction local developer setup.
+- **Modular Monolith over Microservices**: Licensing, testing, payments, and detentions share tight transactional invariants. A modular monolith preserves clear domain boundaries (`backend/src/modules/*`) while enabling single-cluster ACID transactions and straightforward deployment.
+- **Memory-Only Access Tokens**: Storing JWT access tokens exclusively in JavaScript memory (paired with HTTP-only rotating refresh cookies) mitigates XSS token theft compared to `localStorage`.
+
+### Transparent Disclosure & Known Limitations
+- **Simulated Online Payment Gateway**: Online citizen payments currently operate through a clearly labeled **Local Development Simulated Gateway** (`provider: "simulated"`). No real credit card numbers, CVVs, or real monetary transfers are processed.
+- **Public Contact Form, Newsletter & Live Chat**: No backend persistence endpoints currently exist for public contact inquiries, newsletter subscriptions, or live chat; the UI communicates transparent informational states rather than faking submissions.
+- **Portfolio & Academic Disclaimer**: Licentra is an independent engineering portfolio project inspired by Egyptian DVLD workflows. It is **not** affiliated with or deployed by the Egyptian Ministry of Interior.
+
+---
+
+## Future Improvements
+
+- **Live Payment Gateway Integration**: Connect the existing `paymob.provider.js` adapter stub to live Paymob/Fawry credentials with HMAC-verified webhooks and automated bank settlement exports.
+- **Real-Time Notification Delivery**: Extend the in-app `notifications` module with outbound SMS/Email providers for appointment reminders, document review outcomes, and license expiry alerts.
+- **Full Bilingual RTL/LTR Interface**: Expand the existing Arabic/English backend data models and Egyptian domain validators into a full frontend RTL/LTR language switcher.
+- **Public Inquiry Ticketing**: Add backend endpoints and staff triage queues for public contact form inquiries.
+
+---
+
+## Documentation Index
+
+Comprehensive architectural and engineering documentation is maintained in the [`docs/`](./docs/README.md) directory:
+
+- **[Documentation Index](./docs/README.md)** — Master map of all engineering specifications
+- **[Final Architectural Report (PDF)](./docs/DVLD_Egypt_Final_Architectural_Report.pdf)** — Complete capstone architectural report
+- **[Software Requirements Specification (SRS)](./docs/srs/software-requirements-specification.md)** — Functional & non-functional requirements
+- **[System Architecture](./docs/architecture/system-architecture.md)** &amp; **[Security &amp; Permissions](./docs/architecture/security-and-permissions.md)** — Architecture and 7-role RBAC matrix
+- **[Database Design](./docs/database/database-design.md)** &amp; **[ERD Analysis](./docs/database/erd-analysis.md)** — MongoDB schema design, indexes, and ACID transactions
+- **[Business Workflows](./docs/workflows/business-workflows.md)** — End-to-end specifications for all 7 licensing services
+- **[OpenAPI 3.0 Spec](./docs/api/openapi.yaml)** &amp; **[API Documentation](./docs/api/api-documentation.md)** — Complete REST API contract
+
+---
+
+## Author & Contact
+
+**Noura Maher** — Full-Stack Software Engineer
+
+- **GitHub:** [github.com/nouramaherelamin](https://github.com/nouramaherelamin)
+- **LinkedIn:** [linkedin.com/in/nouramaherelamin](https://www.linkedin.com/in/nouramaherelamin/)
+
+---
+
+## License & Attribution
+
+**&copy; 2026 Noura Maher. All Rights Reserved.**
+
+No open-source license is granted for redistribution or commercial reuse of this codebase without prior permission. Third-party open-source dependencies used in this project remain licensed under their respective licenses; see **[Attribution &amp; Third-Party Notices](./docs/ATTRIBUTION.md)** for full details.
