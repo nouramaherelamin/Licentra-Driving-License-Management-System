@@ -85,19 +85,24 @@ Traditional driver licensing departments often suffer from fragmented in-person 
 
 ---
 
-## Application Screenshots
+## Application Preview
 
-### Public Home Page — Services, EGP Fee Estimator & 7 License Categories
-![Licentra Public Home Page](./docs/screenshots/home-desktop.png)
+Explore the key interfaces of **Licentra**, from public services to citizen applications and administrative operations.
 
-### Citizen Application Wizard — Supporting Documents & Auto-Attachment
-![Citizen Application Wizard — Supporting Documents Step](./docs/screenshots/apply-documents.png)
+### Public Experience
 
-### Citizen Portal — Server-Verified EGP Payments & Official Receipts
-![Citizen Payments and Official Receipts](./docs/screenshots/citizen-payments.png)
+| Public Home Page |
+|:---:|
+| ![Licentra Home](./docs/screenshots/home-desktop.png) |
+| **Public Services & Fee Estimator** |
 
-### Staff & Admin Operations Center — Live Payment Ledger & RBAC Controls
-![Admin Operations Center — Payment Ledger](./docs/screenshots/admin-payments.png)
+### Core Workflows
+
+| Citizen Portal | Administrative Operations |
+|:---:|:---:|
+|  ![Citizen Payments](./docs/screenshots/citizen-payments.png) | ![Admin Payments](./docs/screenshots/admin-payments.png) |
+| **Payments & Official Receipts** | **Payment Ledger & RBAC Controls** |
+
 
 ---
 
